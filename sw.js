@@ -8,6 +8,6 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     fetch(r)
       .then((res) => { const cp = res.clone(); caches.open(C).then((c) => c.put(r, cp)).catch(() => {}); return res; })
-      .catch(() => caches.match(r).then((m) => m || caches.match("/index.html")))
+      .catch(() => caches.match(r).then((m) => m || caches.match("./index.html")))
   );
 });
